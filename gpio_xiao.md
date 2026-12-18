@@ -124,7 +124,24 @@ Eight signals into eleven pins, two spare, plus a pull-up on the third. Two
 differences from the SuperMini: the I²C bus, because GPIO0 and GPIO1 are not
 bonded out here, and BUSY, which is not wired at all.
 
-### MCP111 supervisor on EN — bench-tested 2026-10-30, not yet fitted
+### MCP111 supervisor on EN — fitted, does not recover cleanly (2026-12-18)
+
+**Status.** Going down it works: the drain changes to the reset-state figure at
+~2.9 V. Coming back up under a lamp, the cap **stuck at 2.93 V** with the supply
+jumping 45–70 mV at kHz rates. Likely the MCP111 chattering at its trip point; EN
+was not captured, so this is not proven. See `data/2026-12-18/analysis.md`.
+
+**Proposed fix, not built or tested** — hysteresis from the open-drain output:
+
+```
+5V pin (XIAO side) --[ R1 100k ]--+-------- 3 VDD
+                                  +--[ 100 nF ]-- GND
+                                  +--[ R2 680k ]-- 1 VOUT / EN
+```
+
+In reset VOUT is low, so R2 pulls VDD down and release moves up to ~3.4 V. Running,
+EN is high and it trips at ~3.0 V. Calculated, including ~0.1 V for the detector's ~1 µA
+through R1. Bench-test it first, with a load that dips the supply.
 
 **Why.** On 2026-10-03 the node died at ~2.75–2.83 V and did not come back the
 next day, although the panels had light (`data/2026-10-03/analysis.md`, finding
@@ -180,7 +197,9 @@ pulls against. **No firmware change.** `v_floor` (3.25 V) sits above the trip
 point, so the firmware holds the node first, and the MCP111 only takes over
 below ~2.85 V. On release the board boots, sees the cap below `v_floor` and goes
 straight back to deep sleep — a ~0.3 s wake, 1–2 mV off a 4 F cap, well inside
-the detector's hysteresis, so it does not bounce back into reset.
+the detector's hysteresis, so it was expected not to bounce back into reset.
+**That ignored the dip under load**, 45–70 mV measured 2026-12-18, which is the
+likely reason it does.
 
 **What being held in reset costs: ~0.49 mA**, against ~0.165 mA in deep sleep
 (row R3 in [sleep_current/README.md](sleep_current/README.md), RESET held by hand).
