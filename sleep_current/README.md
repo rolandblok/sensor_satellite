@@ -617,7 +617,9 @@ average, three quarters of it the wake. See *Part 2*, rows V2 and V3.
    reset-state cost, ~0.49 mA). Fit it and test in place - `gpio_xiao.md`,
    *MCP111 supervisor on EN*. Then item 4 below (normal running).
    **2026-12-18: fitted; resets going down, but stuck at 2.93 V on recovery** -
-   `data/2026-12-18/analysis.md`.
+   `data/2026-12-18/analysis.md`. **2026-12-21: fixed with 150k/1M hysteresis,
+   release 3.57 V, trip 2.98 V, clean recovery under the lamp** -
+   `data/2026-12-21/analysis.md`.
 4. Aside: on the cap the panel sometimes refreshed to full white. 2026-11-06:
    it did on USB too, and the flash log has no `LF_INCOMPLETE` records, so it
    is not a brownout. Most likely the blind 4100 ms refresh wait (BUSY is not
