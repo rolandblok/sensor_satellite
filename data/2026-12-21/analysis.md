@@ -88,7 +88,8 @@ keeps rising.
 
 ## Unsettled
 
-- **The trip on the way down has not been seen on the sculpture.** The bench
+- **The trip on the way down has not been seen on the sculpture.** *Seen that
+  night: the last poll was at 3.00 V, see `../2026-12-22/analysis.md`.* The bench
   shows 2.98 V. On the sculpture it needs a dark discharge (overnight, lamp off,
   then lamp on in the morning).
 - **The 100 nF on VDD is not fitted.** It is not needed so far.

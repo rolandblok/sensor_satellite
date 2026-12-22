@@ -142,8 +142,10 @@ hysteresis, so it chattered (`data/2026-12-18/analysis.md`).
 The direct wire from leg 3 to 5V is replaced by R1. In reset, VOUT is low and R2 pulls VDD
 down, so the release point moves up (calculated 3.5-3.65 V). Running, EN is at ~3.3 V
 and the trip point hardly moves (calculated 3.05-3.15 V). The optional 100 nF from VDD to GND
-(~15 ms with R1) is not fitted and has not been needed. Not yet seen on the sculpture:
-the trip on the way down after a dark night.
+(~15 ms with R1) is not fitted and has not been needed. The trip on the way down
+was seen on the sculpture on the night of 2026-12-21: the last logged poll was at 3.00 V
+(`data/2026-12-22/analysis.md`). The cost of a night held in reset (~0.5 mA, no light)
+is a cap at 1.4 V by morning.
 
 **Why.** On 2026-10-03 the node died at ~2.75–2.83 V and did not come back the
 next day, although the panels had light (`data/2026-10-03/analysis.md`, finding

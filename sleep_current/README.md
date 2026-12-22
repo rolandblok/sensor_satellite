@@ -619,7 +619,9 @@ average, three quarters of it the wake. See *Part 2*, rows V2 and V3.
    **2026-12-18: fitted; resets going down, but stuck at 2.93 V on recovery** -
    `data/2026-12-18/analysis.md`. **2026-12-21: fixed with 150k/1M hysteresis,
    release 3.57 V, trip 2.98 V, clean recovery under the lamp** -
-   `data/2026-12-21/analysis.md`.
+   `data/2026-12-21/analysis.md`. Trip on the way down seen that night at ~3.0 V;
+   redraws empty 4.23 V to 3.50 V in ~1 h (~0.2 C per cycle) -
+   `data/2026-12-22/analysis.md`.
 4. Aside: on the cap the panel sometimes refreshed to full white. 2026-11-06:
    it did on USB too, and the flash log has no `LF_INCOMPLETE` records, so it
    is not a brownout. Most likely the blind 4100 ms refresh wait (BUSY is not
